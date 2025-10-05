@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us - Gender Equality</title>
+  <style>
+    :root {
+      --max-width: 900px;
+      --arc-gap: 24px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg,#143d6b 0%, #0a243f 60%);
+      color: #fff;
+      text-align: center;
+    }
+
+    nav {
+      background: #0d2a49;
+      padding: 10px 16px;
+    }
+    nav a { color: #fff; text-decoration: none; font-weight: 600; margin: 0 10px; }
+    nav a:hover { text-decoration: underline; }
+
+    header {
+      padding: 40px 16px 10px;
+    }
+   header h1 {
+  font-size: 48px;
+  margin: 0 0 10px;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #58caff, #ff6fd8, #58caff);
+  background-size: 200% auto;
+
+  /* ✅ Add both standard and prefixed clip for best compatibility */
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;                /* standard way to make text transparent */
+  -webkit-text-fill-color: transparent;  /* for older WebKit */
+
+  animation: shimmer 5s linear infinite;
+}
+
+
+    header p { margin: 0; max-width: 900px; margin-left: auto; margin-right: auto; color: #d0dcea; }
+
+    .team-arc {
+      width: min(var(--max-width), 92vw);
+      margin: 36px auto 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative glowing ring */
+    .team-arc::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 90%;
+      height: 90%;
+      border-radius: 50%;
+      border: 2px dashed rgba(255,255,255,0.2);
+      box-shadow: 0 0 40px rgba(0,150,255,0.15), inset 0 0 20px rgba(255,255,255,0.05);
+      pointer-events: none;
+    }
+
+    /* Card container positioned around arc */
+    .card {
+  position: absolute;
+  width: 160px;
+  height: auto;
+  text-align: center;
+  color: #fff;
+  transition: transform 0.6s ease; /* only animate transform */
+  will-change: transform;
+}
+
+
+
+
+    /* Glow under each card */
+    .card::after {
+      content: "";
+      position: absolute;
+      bottom: 10%;
+      left: 50%;
+      width: 60px;
+      height: 12px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(0,150,255,0.4) 0%, transparent 70%);
+      filter: blur(6px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Keep image & text upright inside */
+    .inner {
+      transform: rotate(0deg);  /* reset rotation applied in JS later */
+    }
+
+    .inner img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+      margin-bottom: 8px;
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.45),
+        0 0 24px rgba(60, 150, 240, 0.18);
+      transition: transform 0.6s, box-shadow 0.2s;
+      border: 3px solid transparent;
+      background: linear-gradient(#143d6b, #0a243f) padding-box,
+                  linear-gradient(45deg, #58caff, #ff6fd8) border-box;
+    }
+
+    .inner img:hover {
+      transform: scale(1.07);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6), 0 0 36px rgba(70,170,255,0.25);
+      z-index: 999;
+    }
+
+    .info-text {
+      font-size: 0.8rem;
+      line-height: 1.2;
+      margin: 0;
+      display: none;           /* hide all info by default */
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .info-text.active {
+      display: block;          /* show only active member’s info */
+      opacity: 1;
+    }
+
+    .arc-controls {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 10px;
+      display: flex;
+      gap: 8px;
+      z-index: 1000;
+    }
+    .arc-controls button {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+    .arc-controls button:hover { background: rgba(255,255,255,0.25); }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 32px; }
+      .card, .inner img { width: 120px; height: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+  </nav>
+
+  <header>
+    <h1>Meet Our Team</h1>
+    <p>We advocate for gender equality and inclusivity.</p>
+  </header>
+
+  <div class="team-arc" id="teamArc">
+    <div class="card">
+      <div class="inner">
+        <img src="image/Brel.jpg" alt="Abraelle Shekinah Esmalde" />
+        <p class="info-text">Abraelle Shekinah Esmalde<br>Age: 16 | Doctor<br>“We cannot all succeed when half of us are held back.”</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <img src="image/Daisy.jpg" alt="Daisy Raye Alpore" />
+        <p class="info-text">Daisy Raye D. Alpore<br>Age: 16 | Nurse<br>“Strong and free, we stand as one, equal rights for everyone.”</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <img src="image/Hannah.jpg" alt="Hannah Ember Ramos" />
+        <p class="info-text">Hannah Ember D. Ramos<br>Age: 16 | Med Tech<br>“Treat people the way you want to be treated.”</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <img src="image/Kyara.jpg" alt="Queara Vaness M. Cabu-ay" />
+        <p class="info-text">Queara Vaness M. Cabu-ay<br>Age: 16 | Surgeon<br>“Talent doesn't come with a label. Opportunity shouldn't either.”</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <img src="image/Janiah2.jpg" alt="Janiah Melle Alcosaba" />
+        <p class="info-text">Janiah Melle G. Alcosaba<br>Age: 16 | Nurse<br>“Equality for women is progress for all.”</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <img src="image/Rheajean.jpg" alt="Rheajean Saballa" />
+        <p class="info-text">Rheajean B. Saballa<br>Age: 16 | Nurse<br>“Equal rights, equal opportunity.”</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <img src="image/Crisha.jpg" alt="Maria Crisha Faith Lapinig" />
+        <p class="info-text">Maria Crisha Faith V. Lapinig<br>Age: 17 | Nurse<br>“Equality isn't a favor, it's a right.”</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <img src="image/Jose.jpg" alt="Jose Escarlos III" />
+        <p class="info-text">Jose S. Escarlos III<br>Age: 16 | Biologist<br>“She remembered who she was and the game changed.”</p>
+      </div>
+    </div>
+
+    <div class="arc-controls">
+      <button id="rotateLeft" title="Rotate left">❮</button>
+      <button id="rotateRight" title="Rotate right">❯</button>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const arc = document.getElementById('teamArc');
+      const cards = Array.from(arc.querySelectorAll('.card'));
+      const infoTexts = arc.querySelectorAll('.info-text');
+      const leftBtn = document.getElementById('rotateLeft');
+      const rightBtn = document.getElementById('rotateRight');
+
+      let rotationDeg = 0;
+      const cardW = 160;
+      const cardH = 160;
+      const extraGap = 18;
+
+      function layout() {
+        const diameter = arc.clientWidth;
+        const radius = Math.max((diameter / 2) - Math.max(cardW, cardH) / 2 - extraGap, 40);
+        const arcHeight = Math.ceil(diameter / 2 + Math.max(cardH * 0.25, 24));
+        arc.style.height = arcHeight + 'px';
+
+        const cx = diameter / 2;
+        const cy = arcHeight;
+
+        const n = cards.length;
+        const angleStep = 360 / n;
+        const startBase = -90;
+
+        cards.forEach((card, i) => {
+          const angleDeg = startBase + i * angleStep + rotationDeg;
+          const angleRad = angleDeg * Math.PI / 180;
+
+          const x = cx + radius * Math.cos(angleRad) - (cardW / 2);
+          const y = cy + radius * Math.sin(angleRad) - (cardH / 2);
+
+          card.style.transform = `translate(${x}px, ${y}px) rotate(${angleDeg}deg)`;
+
+
+          // keep inner upright
+          const inner = card.querySelector('.inner');
+          inner.style.transform = `rotate(${-angleDeg}deg)`;
+        });
+
+        showActiveInfo();
+      }
+
+      function rotateBy(steps) {
+        const n = cards.length;
+        const angleStep = 360 / n;
+        rotationDeg = (rotationDeg + steps * angleStep) % 360;
+        layout();
+      }
+
+      function showActiveInfo() {
+        infoTexts.forEach(t => t.classList.remove('active'));
+
+        const n = cards.length;
+        let index = ((-rotationDeg / (360 / n)) % n + n) % n;
+        index = Math.round(index);
+
+        infoTexts[index].classList.add('active');
+      }
+
+      window.addEventListener('load', () => setTimeout(layout, 40));
+      window.addEventListener('resize', () => {
+        clearTimeout(window.__arc_layout_timer);
+        window.__arc_layout_timer = setTimeout(layout, 80);
+      });
+
+      leftBtn.addEventListener('click', () => rotateBy(-1));
+      rightBtn.addEventListener('click', () => rotateBy(1));
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') rotateBy(-1);
+        if (e.key === 'ArrowRight') rotateBy(1);
+      });
+    })();
+  </script>
+</body>
+</html>
